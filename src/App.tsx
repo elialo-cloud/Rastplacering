@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react'
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import {
-  Activity, ArrowDownToLine, Check, ChevronDown, CircleHelp, Cloud, ImagePlus,
+  Activity, Check, ChevronDown, CircleHelp, ImagePlus,
   MapPin, MoreHorizontal, Plus, Search, Settings2, ShieldCheck, Users, X
 } from 'lucide-react'
 
@@ -84,7 +84,7 @@ export default function App() {
     setNewName(''); setShowAdd(false)
   }
   const addZone = () => publish({ ...board, zones: [...board.zones, { id: crypto.randomUUID(), name: 'Nytt område', x: 50, y: 50, staffIds: [], required: 1 }] })
-  const onDrop = (e: React.DragEvent, zoneId: string) => {
+  const onDrop = (e: DragEvent, zoneId: string) => {
     e.preventDefault()
     const id = e.dataTransfer.getData('staff-id')
     if (id) assign(zoneId, id)
